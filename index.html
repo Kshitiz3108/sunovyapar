@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>SunoVyapar — Responsive Reference</title>
+<style>
+  :root{
+    --cream:#fbf9f4; --card:#fff; --ink:#1c1917; --muted:#7c736a; --faint:#a9a096;
+    --line:#ece6db; --line2:#f3eee5;
+    --terra:#cf6a33; --terra-soft:#fbeee4; --terra-ink:#a14d20;
+    --wa:#16a34a; --wa-bg:#e7f6ec;
+    --gold:#b88a2d; --gold-soft:#f7efdc;
+    --shadow:0 1px 2px rgba(28,25,23,.05),0 4px 16px rgba(28,25,23,.04);
+    --serif:Georgia,'Times New Roman',serif; --deva:'Noto Sans Devanagari',system-ui,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{-webkit-font-smoothing:antialiased}
+  body{font-family:'Inter',ui-sans-serif,system-ui,-apple-system,'Segoe UI',sans-serif;background:#e7ddcd;color:var(--ink)}
+
+  /* ===== APP SHELL ===== */
+  .app{display:flex;min-height:100vh;background:var(--cream)}
+
+  /* ---- sidebar (desktop only) ---- */
+  .sidebar{display:none;width:236px;flex-shrink:0;background:#fff;border-right:1px solid var(--line);flex-direction:column;padding:18px 14px;position:sticky;top:0;height:100vh}
+  .sb-brand{display:flex;align-items:center;gap:11px;padding:4px 8px 18px}
+  .mark{width:36px;height:36px;border-radius:10px;background:linear-gradient(150deg,var(--terra),#e08a4f);display:grid;place-items:center;color:#fff;font-weight:800;font-size:16px;font-family:var(--serif);box-shadow:0 4px 10px -2px rgba(207,106,51,.5);flex-shrink:0}
+  .sb-brand h1{font-family:var(--serif);font-size:19px;font-weight:700;letter-spacing:-.2px}
+  .sb-brand h1 span{color:var(--terra)}
+  .sb-brand .sub{font-size:10.5px;color:var(--muted);margin-top:1px}
+  .sb-live{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:var(--wa);background:var(--wa-bg);border-radius:9px;padding:7px 11px;margin-bottom:14px}
+  .sb-live .dot{width:7px;height:7px;border-radius:50%;background:var(--wa);animation:breathe 1.6s ease-in-out infinite}
+  .sb-nav{display:flex;flex-direction:column;gap:3px}
+  .sb-nav button{display:flex;align-items:center;gap:12px;border:none;background:none;cursor:pointer;padding:11px 12px;border-radius:11px;font-size:14px;font-weight:700;color:var(--muted);transition:.13s;text-align:left}
+  .sb-nav button svg{width:19px;height:19px;flex-shrink:0}
+  .sb-nav button:hover{background:#faf7f1;color:var(--ink)}
+  .sb-nav button.on{background:var(--terra-soft);color:var(--terra-ink)}
+  .sb-foot{margin-top:auto;display:flex;align-items:center;gap:10px;padding:10px 8px;border-top:1px solid var(--line);font-size:12px}
+  .sb-foot .av{width:32px;height:32px;border-radius:9px;background:var(--terra);color:#fff;display:grid;place-items:center;font-weight:800;font-size:13px}
+
+  /* ---- main column ---- */
+  .main{flex:1;min-width:0;display:flex;flex-direction:column;max-width:100%}
+  .phone-wrap{width:100%;max-width:412px;margin:0 auto;background:var(--cream);min-height:100vh;position:relative;display:flex;flex-direction:column}
+
+  @keyframes breathe{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.35;transform:scale(.7)}}
+
+  /* ---- mobile header ---- */
+  .hdr{background:var(--card);padding:15px 18px 13px;border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+  .hdr-row{display:flex;align-items:center;justify-content:space-between}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand h1{font-family:var(--serif);font-size:18px;font-weight:700;letter-spacing:-.2px}
+  .brand h1 span{color:var(--terra)}
+  .brand .sub{font-size:10.5px;color:var(--muted);margin-top:1px;font-weight:500}
+  .iconbtn{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#faf7f1;color:var(--muted);display:grid;place-items:center;cursor:pointer;transition:.15s}
+  .iconbtn:hover{color:var(--terra);background:var(--terra-soft)}
+  .iconbtn svg{width:17px;height:17px}
+  .live{display:inline-flex;align-items:center;gap:6px;margin-top:11px;font-size:10.5px;font-weight:700;color:var(--wa);background:var(--wa-bg);border-radius:99px;padding:4px 10px}
+  .live .dot{width:6px;height:6px;border-radius:50%;background:var(--wa);animation:breathe 1.6s ease-in-out infinite}
+
+  /* ---- desktop page header ---- */
+  .d-hdr{display:none;padding:22px 30px 0}
+  .d-hdr .pt{font-family:var(--serif);font-size:25px;font-weight:700;letter-spacing:-.4px}
+  .d-hdr .ps{font-size:13px;color:var(--muted);margin-top:3px}
+
+  .screen{display:none;flex-direction:column;flex:1}
+  .screen.active{display:flex}
+
+  .pagetitle{font-family:var(--serif);font-size:20px;font-weight:700;letter-spacing:-.3px}
+  .pagesub{font-size:12px;color:var(--muted);margin-top:2px}
+
+  /* ---- ledger ---- */
+  .ledger{margin:13px 14px 0;background:linear-gradient(120deg,#fff 58%,var(--terra-soft));border:1px solid var(--line);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:13px;box-shadow:var(--shadow)}
+  .ledger .lbl{font-family:var(--deva);font-size:11px;font-weight:700;color:var(--terra-ink);writing-mode:vertical-rl;transform:rotate(180deg);letter-spacing:1px;opacity:.85}
+  .ledger .nums{display:flex;flex:1;justify-content:space-between;text-align:center}
+  .ledger .n{display:flex;flex-direction:column;gap:1px}
+  .ledger .n b{font-size:21px;font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+  .ledger .n.s b{color:var(--wa)} .ledger .n.t b{color:var(--ink)} .ledger .n.p b{color:var(--gold)}
+  .ledger .n small{font-size:9.5px;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:.4px}
+  .ledger .dv{width:1px;align-self:stretch;background:var(--line)}
+
+  .filters{display:flex;gap:7px;padding:15px 14px 2px;overflow-x:auto}
+  .filters::-webkit-scrollbar{display:none}
+  .pill{white-space:nowrap;border:none;cursor:pointer;font-size:12.5px;font-weight:700;border-radius:99px;padding:7px 14px;background:#efe9de;color:#6f675b;transition:.15s}
+  .pill.on{background:var(--terra);color:#fff;box-shadow:0 4px 10px -3px rgba(207,106,51,.6)}
+
+  .feed{padding:8px 14px 90px;display:flex;flex-direction:column;gap:11px}
+
+  /* ---- lead card ---- */
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow);cursor:pointer;transition:transform .15s,box-shadow .15s,border-color .15s;position:relative;overflow:hidden}
+  .card:hover{transform:translateY(-2px);box-shadow:0 6px 22px -6px rgba(40,30,15,.18)}
+  .card.sel{border-color:var(--terra);box-shadow:0 0 0 1px var(--terra)}
+  .topline{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .badge{display:inline-flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;border-radius:99px;padding:5px 10px}
+  .badge.s{background:var(--wa-bg);color:var(--wa)} .badge.s .d{width:6px;height:6px;border-radius:50%;background:var(--wa)}
+  .badge.n{background:#f1efeb;color:#9a948a} .badge.n .d{width:6px;height:6px;border-radius:50%;background:#b8b2a8}
+  .badge.p{background:var(--gold-soft);color:var(--gold)} .badge.p .d{width:6px;height:6px;border-radius:50%;background:var(--gold)}
+  .time{font-size:10.5px;color:var(--muted);font-weight:600}
+  .who{font-size:17px;font-weight:800;margin-top:10px;letter-spacing:-.3px}
+  .order{margin-top:3px;font-size:13px;font-weight:700;color:var(--terra)}
+  .order .sep{color:#d9cfbf;margin:0 5px} .amt{font-weight:800;color:var(--ink)}
+  .summary{margin-top:10px;background:#faf8f3;border:1px solid var(--line);border-radius:12px;padding:9px 11px;font-size:12px;line-height:1.5;color:#5c554c;font-style:italic}
+  .wa{margin-top:11px;width:100%;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--wa);color:#fff;font-weight:800;font-size:13.5px;border-radius:12px;padding:11px;transition:.15s}
+  .wa:hover{background:#138a3e}
+  .wa svg{width:16px;height:16px}
+  .fresh-tag{position:absolute;top:0;right:0;background:var(--terra);color:#fff;font-size:9px;font-weight:800;letter-spacing:.5px;padding:3px 9px;border-bottom-left-radius:10px;font-family:var(--deva)}
+  @keyframes slidein{0%{opacity:0;transform:translateY(-14px) scale(.97)}100%{opacity:1;transform:translateY(0) scale(1)}}
+  .card.new{animation:slidein .5s cubic-bezier(.2,.7,.2,1)}
+  .card.new::before{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:0 0 0 2px var(--terra);opacity:0;animation:flash 1.4s ease-out 1}
+  @keyframes flash{0%{opacity:.9}100%{opacity:0}}
+
+  /* lists */
+  .sec-head{padding:16px 16px 6px;font-size:11px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.7px}
+  .rowcard{margin:0 14px 10px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;box-shadow:var(--shadow);display:flex;align-items:center;gap:12px;cursor:pointer;transition:.15s}
+  .rowcard:hover{transform:translateY(-1px);box-shadow:0 5px 16px -6px rgba(40,30,15,.16)}
+  .avatar{width:42px;height:42px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;font-weight:800;font-size:15px;color:#fff}
+  .row-main{flex:1;min-width:0}
+  .row-main .t{font-size:14.5px;font-weight:800;letter-spacing:-.2px}
+  .row-main .s{font-size:11.5px;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .row-right{text-align:right;flex-shrink:0}
+  .row-right .v{font-size:14px;font-weight:800}
+  .row-right .l{font-size:10px;color:var(--faint);font-weight:600;margin-top:1px}
+
+  .cat-card{margin:0 14px 10px;background:var(--card);border:1px solid var(--line);border-radius:15px;padding:13px 14px;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .cat-l .name{font-size:14.5px;font-weight:800}
+  .cat-l .spoken{font-size:11px;color:var(--wa);font-weight:700;margin-top:2px;font-family:var(--deva)}
+  .cat-l .meta{font-size:11px;color:var(--muted);margin-top:2px}
+  .cat-r{text-align:right} .cat-r .rate{font-size:14px;font-weight:800;color:var(--terra)} .cat-r .unit{font-size:10px;color:var(--faint);margin-top:1px}
+  .tag-vol{display:inline-block;font-size:9px;font-weight:800;color:var(--gold);background:var(--gold-soft);border-radius:6px;padding:2px 6px;margin-top:4px;letter-spacing:.3px}
+
+  .agent-hero{margin:14px;background:linear-gradient(150deg,#22312b,#16241e);border-radius:20px;padding:20px;color:#fff;position:relative;overflow:hidden}
+  .agent-hero .pulse{position:absolute;top:18px;right:18px;display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;color:#7ee2a4}
+  .agent-hero .pulse .d{width:8px;height:8px;border-radius:50%;background:#34d399;animation:ring 1.8s infinite}
+  @keyframes ring{0%{box-shadow:0 0 0 0 rgba(52,211,153,.6)}100%{box-shadow:0 0 0 12px rgba(52,211,153,0)}}
+  .agent-hero .nm{font-family:var(--serif);font-size:20px;font-weight:700;margin-top:6px}
+  .agent-hero .role{font-size:12.5px;color:#a7bdb2;margin-top:3px}
+  .agent-hero .grid{display:flex;gap:10px;margin-top:18px}
+  .agent-hero .stat{flex:1;background:rgba(255,255,255,.08);border-radius:12px;padding:10px 12px}
+  .agent-hero .stat b{font-size:18px;font-weight:800;display:block} .agent-hero .stat small{font-size:10px;color:#a7bdb2;font-weight:600}
+  .cfg{margin:4px 14px 10px;background:var(--card);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow);overflow:hidden}
+  .cfg .item{display:flex;align-items:center;justify-content:space-between;padding:13px 15px;border-bottom:1px solid var(--line2);font-size:13.5px}
+  .cfg .item:last-child{border-bottom:none}
+  .cfg .item .k{color:var(--muted);font-weight:600;display:flex;align-items:center;gap:9px} .cfg .item .k svg{width:16px;height:16px;color:var(--terra)}
+  .cfg .item .v{font-weight:800}
+  .num-badge{background:var(--terra-soft);color:var(--terra-ink);font-weight:800;font-size:13px;padding:4px 10px;border-radius:8px}
+
+  /* bottom nav (mobile) */
+  .nav{position:sticky;bottom:0;left:0;right:0;background:rgba(255,255,255,.92);backdrop-filter:blur(10px);border-top:1px solid var(--line);display:flex;padding:8px 6px 9px;z-index:30}
+  .nav button{flex:1;border:none;background:none;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;color:var(--faint);font-size:9.5px;font-weight:700;padding:4px 0;transition:.15s}
+  .nav button svg{width:21px;height:21px}
+  .nav button.on{color:var(--terra)}
+  .nav button.on .ic{background:var(--terra-soft)}
+  .nav .ic{width:46px;height:26px;border-radius:99px;display:grid;place-items:center;transition:.15s}
+
+  /* detail pane (desktop two-pane) */
+  .detail{display:none}
+
+  /* toast */
+  .toast{position:fixed;left:50%;bottom:84px;transform:translateX(-50%) translateY(20px);background:#1c1917;color:#fff;font-size:12.5px;font-weight:700;padding:11px 15px;border-radius:13px;display:flex;align-items:center;gap:9px;box-shadow:0 12px 30px -8px rgba(0,0,0,.5);opacity:0;transition:.35s;z-index:60;max-width:86%}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  .toast .wac{width:23px;height:23px;border-radius:50%;background:var(--wa);display:grid;place-items:center;flex-shrink:0}
+  .toast .wac svg{width:13px;height:13px;color:#fff}
+  .toast small{display:block;font-weight:500;color:#bdb8b2;font-size:10.5px}
+
+  /* =========================================================
+     DESKTOP  (>= 900px)
+     ========================================================= */
+  @media(min-width:900px){
+    body{background:var(--cream)}
+    .sidebar{display:flex}
+    .phone-wrap{max-width:none;margin:0;min-height:100vh}
+    .hdr{display:none}            /* mobile header off */
+    .nav{display:none}           /* bottom nav off */
+    .d-hdr{display:block}        /* desktop page header on */
+
+    /* Leads becomes TWO-PANE: list (left) + detail (right) */
+    #s-leads.active{display:grid;grid-template-columns:380px 1fr;grid-template-rows:auto 1fr;gap:0;height:100vh;overflow:hidden}
+    #s-leads .d-hdr{grid-column:1/3}
+    #s-leads .leftcol{grid-row:2;overflow-y:auto;border-right:1px solid var(--line);padding-bottom:30px}
+    #s-leads .ledger{margin:16px 18px 0}
+    #s-leads .filters{padding:14px 18px 2px}
+    #s-leads .feed{padding:8px 18px 30px}
+    #s-leads .detail{display:flex;grid-row:2;overflow-y:auto;flex-direction:column;background:#fdfbf7}
+
+    /* other screens: centered comfortable column */
+    .screen:not(#s-leads) .sec-head,
+    .screen:not(#s-leads) .rowcard,
+    .screen:not(#s-leads) .cat-card,
+    .screen:not(#s-leads) .agent-hero,
+    .screen:not(#s-leads) .cfg{max-width:720px;margin-left:auto;margin-right:auto}
+    .screen:not(#s-leads){padding-bottom:40px}
+    .rowcard,.cat-card{margin-bottom:11px}
+
+    .feed{display:flex}
+  }
+
+  /* detail pane content */
+  .detail .dp-empty{flex:1;display:grid;place-items:center;color:var(--faint);font-size:14px;text-align:center;padding:40px}
+  .detail .dp{padding:26px 30px;display:none}
+  .detail .dp.show{display:block}
+  .dp .dp-top{display:flex;align-items:center;justify-content:space-between}
+  .dp .dp-name{font-family:var(--serif);font-size:26px;font-weight:700;letter-spacing:-.5px}
+  .dp .dp-loc{font-size:13px;color:var(--muted);margin-top:3px}
+  .dp .dp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .dp .box{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .dp .box .bl{font-size:10.5px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.5px}
+  .dp .box .bv{font-size:17px;font-weight:800;margin-top:5px}
+  .dp .box .bv.t{color:var(--terra)}
+  .dp .dp-sum{margin-top:18px;background:#faf8f3;border:1px solid var(--line);border-radius:14px;padding:16px;font-size:14px;line-height:1.6;color:#5c554c;font-style:italic}
+  .dp .dp-sum .lbl{font-style:normal;font-size:10.5px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px}
+  .dp .dp-actions{display:flex;gap:11px;margin-top:22px}
+  .dp .dp-actions .wa{margin-top:0;flex:1;padding:14px;font-size:14.5px}
+  .dp .dp-actions .ghost{flex:1;border:1px solid var(--line);background:#fff;color:var(--muted);font-weight:800;font-size:14px;border-radius:12px;cursor:pointer}
+  .dp .trans{margin-top:26px}
+  .dp .trans .th{font-size:11px;font-weight:800;color:var(--faint);text-transform:uppercase;letter-spacing:.6px;margin-bottom:12px}
+  .dp .bubble{max-width:80%;padding:11px 14px;border-radius:14px;font-size:13.5px;line-height:1.5;margin-bottom:9px}
+  .dp .bubble.ai{background:#fff;border:1px solid var(--line);border-bottom-left-radius:4px}
+  .dp .bubble.bu{background:var(--terra-soft);color:var(--terra-ink);margin-left:auto;border-bottom-right-radius:4px}
+</style>
+</head>
+<body>
+<div class="app">
+
+  <!-- ===== DESKTOP SIDEBAR ===== -->
+  <aside class="sidebar">
+    <div class="sb-brand"><div class="mark">श्री</div><div><h1>Suno<span>Vyapar</span></h1><div class="sub">Shree Ram Distributors</div></div></div>
+    <div class="sb-live"><span class="dot"></span>Live · AI calls aa rahi hain</div>
+    <nav class="sb-nav" id="sbnav">
+      <button class="on" data-s="leads"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Leads</button>
+      <button data-s="customers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 0 1 0 6"/></svg>Customers</button>
+      <button data-s="catalogue"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg>Catalogue</button>
+      <button data-s="agent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>Agent</button>
+      <button data-s="stock"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg>Stock</button>
+    </nav>
+    <div class="sb-foot"><div class="av">R</div><div><div style="font-weight:800;font-size:12.5px">Ramesh ji</div><div style="color:var(--muted);font-size:10.5px">Owner</div></div></div>
+  </aside>
+
+  <!-- ===== MAIN ===== -->
+  <div class="main">
+   <div class="phone-wrap">
+
+    <!-- mobile header (hidden on desktop) -->
+    <div class="hdr" id="m-hdr">
+      <div class="hdr-row">
+        <div class="brand"><div class="mark">श्री</div><div><h1>Suno<span>Vyapar</span></h1><div class="sub" id="m-sub">Shree Ram Distributors</div></div></div>
+        <button class="iconbtn" onclick="manualPing()" title="Refresh"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.6-6.4"/><path d="M21 3v6h-6"/></svg></button>
+      </div>
+      <span class="live" id="m-live"><span class="dot"></span>Live · AI calls aa rahi hain</span>
+    </div>
+
+    <!-- LEADS -->
+    <div class="screen active" id="s-leads">
+      <div class="d-hdr"><div class="pt">Leads</div><div class="ps">Aaj ki calls · serious buyer seedha WhatsApp pe</div></div>
+      <div class="leftcol">
+        <div class="ledger">
+          <div class="lbl">आज का<br>हिसाब</div>
+          <div class="nums">
+            <div class="n t"><b id="n-total">23</b><small>Calls</small></div><div class="dv"></div>
+            <div class="n s"><b id="n-serious">9</b><small>Serious</small></div><div class="dv"></div>
+            <div class="n p"><b id="n-pending">3</b><small>Pending</small></div>
+          </div>
+        </div>
+        <div class="filters">
+          <button class="pill on" data-f="all" onclick="setFilter(this)">Saare</button>
+          <button class="pill" data-f="serious" onclick="setFilter(this)">Serious</button>
+          <button class="pill" data-f="pending" onclick="setFilter(this)">Follow-up</button>
+          <button class="pill" data-f="not" onclick="setFilter(this)">Serious nahi</button>
+        </div>
+        <div class="feed" id="feed"></div>
+      </div>
+      <!-- desktop-only detail pane -->
+      <div class="detail" id="detail">
+        <div class="dp-empty" id="dp-empty">Kisi lead pe click karo —<br>poori detail aur call transcript yahan dikhega.</div>
+        <div class="dp" id="dp"></div>
+      </div>
+    </div>
+
+    <!-- CUSTOMERS -->
+    <div class="screen" id="s-customers">
+      <div class="d-hdr"><div class="pt">Customers</div><div class="ps">42 buyers · AI calls se bani list</div></div>
+      <div class="sec-head">Top buyers</div><div id="cust-list"></div>
+    </div>
+
+    <!-- CATALOGUE -->
+    <div class="screen" id="s-catalogue">
+      <div class="d-hdr"><div class="pt">Catalogue</div><div class="ps">Agent inhi products pe baat karta hai · "say-as" = jaise bolta hai</div></div>
+      <div class="sec-head">FMCG products</div><div id="cat-list"></div>
+    </div>
+
+    <!-- AGENT -->
+    <div class="screen" id="s-agent">
+      <div class="d-hdr"><div class="pt">Calling Agent</div><div class="ps">Aapka AI receptionist</div></div>
+      <div class="agent-hero">
+        <div class="pulse"><span class="d"></span>ON · calls le rahi hai</div>
+        <div class="nm">Ishita</div><div class="role">Hindi female · Shree Ram desk</div>
+        <div class="grid">
+          <div class="stat"><b>147</b><small>Calls iss hafte</small></div>
+          <div class="stat"><b>61%</b><small>Serious nikle</small></div>
+          <div class="stat"><b>1.8s</b><small>Avg jawaab</small></div>
+        </div>
+      </div>
+      <div class="sec-head">Setup</div>
+      <div class="cfg">
+        <div class="item"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Number</span><span class="num-badge">+91 522 4XX XXXX</span></div>
+        <div class="item"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg>WhatsApp alerts</span><span class="v" style="color:var(--wa)">Serious buyer pe ON</span></div>
+        <div class="item"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>Catalogue</span><span class="v">FMCG · 54 items</span></div>
+        <div class="item"><span class="k"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>Working hours</span><span class="v">24 ghante</span></div>
+      </div>
+    </div>
+
+    <!-- STOCK -->
+    <div class="screen" id="s-stock">
+      <div class="d-hdr"><div class="pt">Stock</div><div class="ps">Quick view · jo agent quote karta hai</div></div>
+      <div class="sec-head">Maal ki halat</div><div id="stock-list"></div>
+    </div>
+
+    <!-- mobile bottom nav -->
+    <div class="nav" id="nav">
+      <button class="on" data-s="leads"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg></span>Leads</button>
+      <button data-s="customers"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c0-3 2.7-5 6-5s6 2 6 5"/><path d="M16 6a3 3 0 0 1 0 6"/></svg></span>Customers</button>
+      <button data-s="catalogue"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg></span>Catalogue</button>
+      <button data-s="agent"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a4 4 0 0 0-4 4v5a4 4 0 0 0 8 0V6a4 4 0 0 0-4-4z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>Agent</button>
+      <button data-s="stock"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l9-4 9 4-9 4-9-4z"/><path d="M3 7v10l9 4 9-4V7"/></svg></span>Stock</button>
+    </div>
+   </div>
+  </div>
+</div>
+
+<div class="toast" id="toast">
+  <span class="wac"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15l-1.3 4.8 4.9-1.3A10 10 0 1 0 12 2z"/></svg></span>
+  <div>Owner ko WhatsApp bhej diya<small id="toast-sub">Serious buyer</small></div>
+</div>
+
+<script>
+/* ---------- data ---------- */
+const seed=[
+ {name:"Rakesh Traders",order:"Parle Jee · 10 carton",extra:"+ Maggi Noodles 5 peti",amt:"₹14,160",loc:"Meerut",status:"s",time:"abhi 2 min pehle",qty:"10 carton + 5 peti",sum:"Parle Jee 10 carton aur Maggi Noodles 5 peti, Meerut. Rate sahi laga toh aaj hi order pakka."},
+ {name:"Gupta Kirana Store",order:"Surf Excel 1kg · 8 carton",extra:"",amt:"₹11,520",loc:"Kanpur",status:"s",time:"11 min pehle",qty:"8 carton",sum:"Surf Excel 1 kilo ke 8 carton, Kanpur. Monthly supply ki baat ki — regular ban sakta hai."},
+ {name:"Sitapur number",order:"Lays + Kurkure",extra:"qty confirm nahi",amt:"—",loc:"Sitapur",status:"p",time:"26 min pehle",qty:"confirm nahi",sum:"Lays aur Kurkure ka rate poochha, quantity decide nahi. Kal confirm karega — follow-up."},
+ {name:"Sharma Bros",order:"Bournvita · 4 carton",extra:"",amt:"₹12,480",loc:"Lucknow",status:"s",time:"38 min pehle",qty:"4 carton",sum:"Bournvita 500g ke 4 carton, Lucknow. Festival stock, jaldi delivery chahiye."},
+ {name:"Unknown caller",order:"Sirf rate poochha",extra:"",amt:"—",loc:"—",status:"n",time:"52 min pehle",qty:"—",sum:"Sirf biscuit ke rate the, koi order nahi. Serious nahi."},
+];
+const incoming=[
+ {name:"Ali Brothers",order:"Aashirvaad Atta · 6 carton",extra:"",amt:"₹11,640",loc:"Barabanki",status:"s",time:"abhi-abhi",qty:"6 carton",sum:"Aashirvaad 10kg atta ke 6 carton, Barabanki. Bada distributor — har hafte ka bola."},
+ {name:"Verma Stores",order:"Thums Up + Sprite · 12 peti",extra:"",amt:"₹10,080",loc:"Unnao",status:"s",time:"abhi-abhi",qty:"12 peti",sum:"Cold drink 12 peti, Unnao. Garmi ka stock, urgent delivery."},
+ {name:"Naya number",order:"Detergent ka rate",extra:"",amt:"—",loc:"—",status:"p",time:"abhi-abhi",qty:"—",sum:"Ghadi aur Wheel ka rate poochha, sochega. Follow-up mein daala."},
+];
+const customers=[
+ {n:"Rakesh Traders",loc:"Meerut",orders:7,val:"₹84k",c:"#cf6a33"},{n:"Gupta Kirana Store",loc:"Kanpur",orders:5,val:"₹61k",c:"#16a34a"},
+ {n:"Sharma Bros",loc:"Lucknow",orders:9,val:"₹1.1L",c:"#3a6ea5"},{n:"Ali Brothers",loc:"Barabanki",orders:4,val:"₹47k",c:"#b88a2d"},
+ {n:"Verma Stores",loc:"Unnao",orders:3,val:"₹33k",c:"#8b5cf6"},{n:"Khanna Provisions",loc:"Lucknow",orders:6,val:"₹72k",c:"#cf6a33"},
+];
+const catalogue=[
+ {n:"Parle-G",say:"Parle Jee",m:"Glucose · Rs.10",rate:"912",u:"/carton",vol:false},{n:"Maggi 2-Minute Noodles",say:"Maggi Noodles",m:"Masala · 70g",rate:"1,056",u:"/carton",vol:false},
+ {n:"50-50",say:"Fifty Fifty",m:"Salted · Rs.10",rate:"456",u:"/carton",vol:false},{n:"Surf Excel",say:"Surf Excel",m:"Easy Wash · 1kg",rate:"1,440",u:"/carton",vol:false},
+ {n:"Aashirvaad Atta",say:"Aashirvaad",m:"10kg",rate:"485",u:"/piece",vol:false},{n:"Refined Oil (loose)",say:"Refined Oil",m:"15kg tin · mandi rate",rate:"saheb se",u:"daily change",vol:true},
+];
+const stock=[{n:"Parle Jee",q:"42 carton",st:"ok"},{n:"Maggi Noodles",q:"18 carton",st:"ok"},{n:"Surf Excel 1kg",q:"6 carton",st:"low"},{n:"Bournvita 500g",q:"3 carton",st:"low"},{n:"Aashirvaad Atta",q:"0",st:"out"}];
+
+/* ---------- nav (shared by sidebar + bottom nav) ---------- */
+function go(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  document.querySelectorAll('#sbnav button').forEach(b=>b.classList.toggle('on',b.dataset.s===id));
+  const subs={leads:"Shree Ram Distributors",customers:"Customers",catalogue:"Catalogue",agent:"Calling Agent",stock:"Stock"};
+  document.getElementById('m-sub').textContent=subs[id]||"";
+}
+document.querySelectorAll('#nav button,#sbnav button').forEach(b=>b.addEventListener('click',()=>go(b.dataset.s)));
+
+/* ---------- feed ---------- */
+const waSvg='<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2z"/></svg>';
+let filter="all",leads=[...seed],selId=null;
+function badge(s){return s==="s"?'<span class="badge s"><span class="d"></span>Serious Buyer</span>':s==="p"?'<span class="badge p"><span class="d"></span>Follow-up</span>':'<span class="badge n"><span class="d"></span>Serious Nahi</span>';}
+function card(l,i,isNew){
+  const act=l.status==="n"?'':`<button class="wa">${waSvg} WhatsApp karo</button>`;
+  return `<div class="card ${isNew?'new':''} ${selId===l.name?'sel':''}" onclick="selectLead('${l.name.replace(/'/g,"")}')">${isNew?'<span class="fresh-tag">नया</span>':''}
+   <div class="topline">${badge(l.status)}<span class="time">${l.time}</span></div>
+   <div class="who">${l.name}</div>
+   <div class="order">${l.order}${l.extra?`<span class="sep">·</span>${l.extra}`:''}${l.amt!=="—"?`<span class="sep">·</span><span class="amt">${l.amt}</span>`:''}</div>
+   <div class="summary">“${l.sum}”</div>${act}</div>`;
+}
+function render(){
+  const vis=leads.filter(l=>filter==="all"?1:filter==="serious"?l.status==="s":filter==="pending"?l.status==="p":l.status==="n");
+  document.getElementById("feed").innerHTML=vis.length?vis.map((l,i)=>card(l,i,l._new&&i===0)).join(""):`<div style="text-align:center;color:var(--muted);padding:34px;font-size:13px">Is filter mein abhi koi lead nahi.</div>`;
+  leads.forEach(l=>l._new=false);
+}
+function selectLead(name){
+  selId=name;const l=leads.find(x=>x.name===name);if(!l)return;
+  document.getElementById('dp-empty').style.display='none';
+  const dp=document.getElementById('dp');dp.classList.add('show');
+  dp.innerHTML=`
+    <div class="dp-top">${badge(l.status)}<span class="time">${l.time}</span></div>
+    <div class="dp-name" style="margin-top:12px">${l.name}</div>
+    <div class="dp-loc">${l.loc!=="—"?'📍 '+l.loc:'Location pata nahi'}</div>
+    <div class="dp-grid">
+      <div class="box"><div class="bl">Order</div><div class="bv t">${l.order}${l.extra?' '+l.extra:''}</div></div>
+      <div class="box"><div class="bl">Quantity</div><div class="bv">${l.qty}</div></div>
+      <div class="box"><div class="bl">Anumaanit value</div><div class="bv">${l.amt}</div></div>
+      <div class="box"><div class="bl">Status</div><div class="bv">${l.status==="s"?"Serious":l.status==="p"?"Follow-up":"Serious nahi"}</div></div>
+    </div>
+    <div class="dp-sum"><div class="lbl">AI call summary</div>${l.sum}</div>
+    ${l.status!=="n"?`<div class="dp-actions"><button class="wa">${waSvg} WhatsApp pe bhejo</button><button class="ghost">Call dobara</button></div>`:''}
+    <div class="trans"><div class="th">Call transcript (sample)</div>
+      <div class="bubble ai">Namaste, Shree Ram Distributors. Bataiye kya chahiye?</div>
+      <div class="bubble bu">${l.order} chahiye tha${l.loc!=="—"?', '+l.loc+' bhej dena':''}</div>
+      <div class="bubble ai">Ji ${l.qty!=="—"?l.qty+' ':''}note kar liya. Rate saheb confirm karke bata denge. Aur kuch?</div>
+      <div class="bubble bu">Bas itna hi, rate sahi hua toh pakka karenge.</div>
+    </div>`;
+  render();
+}
+function setFilter(b){document.querySelectorAll("#s-leads .pill").forEach(p=>p.classList.remove("on"));b.classList.add("on");filter=b.dataset.f;render();}
+function bump(id,by){const e=document.getElementById(id);e.textContent=parseInt(e.textContent)+by;}
+let q=0;
+function arrive(){
+  if(q>=incoming.length)q=0;
+  const l={...incoming[q],_new:true};q++;leads.unshift(l);
+  filter="all";document.querySelectorAll("#s-leads .pill").forEach(p=>p.classList.remove("on"));document.querySelector('#s-leads .pill[data-f="all"]').classList.add("on");
+  render();bump("n-total",1);if(l.status==="s")bump("n-serious",1);else if(l.status==="p")bump("n-pending",1);
+  if(l.status!=="n"){document.getElementById("toast-sub").textContent=`${l.name} · ${l.status==="s"?"Serious buyer":"Follow-up"}`;showToast();}
+}
+function showToast(){const t=document.getElementById("toast");t.classList.add("show");clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove("show"),2600);}
+function manualPing(){arrive();}
+
+/* ---------- other lists ---------- */
+document.getElementById("cust-list").innerHTML=customers.map(c=>`<div class="rowcard"><div class="avatar" style="background:${c.c}">${c.n[0]}</div><div class="row-main"><div class="t">${c.n}</div><div class="s">${c.loc} · ${c.orders} orders</div></div><div class="row-right"><div class="v">${c.val}</div><div class="l">total</div></div></div>`).join("");
+document.getElementById("cat-list").innerHTML=catalogue.map(p=>`<div class="cat-card"><div class="cat-l"><div class="name">${p.n}</div><div class="spoken">🔊 bolega: "${p.say}"</div><div class="meta">${p.m}</div>${p.vol?'<span class="tag-vol">VOLATILE · routes to saheb</span>':''}</div><div class="cat-r"><div class="rate">${p.rate==="saheb se"?'<span style="color:var(--gold)">saheb se</span>':'₹'+p.rate}</div><div class="unit">${p.u}</div></div></div>`).join("");
+const stC={ok:["#16a34a","Stock hai"],low:["#b88a2d","Kam hai"],out:["#dc2626","Khatam"]};
+document.getElementById("stock-list").innerHTML=stock.map(s=>`<div class="rowcard"><div class="avatar" style="background:${stC[s.st][0]}">${s.st==="out"?"!":s.n[0]}</div><div class="row-main"><div class="t">${s.n}</div><div class="s" style="color:${stC[s.st][0]};font-weight:700">${stC[s.st][1]}</div></div><div class="row-right"><div class="v">${s.q}</div><div class="l">bacha</div></div></div>`).join("");
+
+render();
+setInterval(arrive,7000);
+</script>
+</body>
+</html>
